@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Progic</title>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2=".72" y2="1">
+      <stop stop-color="#65dbff"/>
+      <stop offset=".48" stop-color="#2674ff"/>
+      <stop offset="1" stop-color="#3f30e9"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#08175e" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="1008" height="1008" rx="238" fill="url(#body)" stroke="url(#edge)" stroke-width="12"/>
+  <path d="M216 452v149m148-287v475m148-554v369m148-290v211m148-110v24"
+        fill="none" stroke="white" stroke-linecap="round" stroke-width="100"
+        transform="matrix(1 0 -.16 1 82 0)"/>
+</svg>

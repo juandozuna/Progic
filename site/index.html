@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c10">
+  <title>Progic — Music production for macOS and Windows</title>
+  <meta name="description" content="Record and arrange audio, program instruments in the piano roll and export a stereo mix. Download the Progic desktop workstation for Mac or Windows.">
+  <meta property="og:title" content="Progic — From first take to final mix">
+  <meta property="og:description" content="A free desktop music studio for macOS and Windows, built with a native Rust audio engine.">
+  <meta property="og:image" content="https://juandozuna.github.io/Progic/studio.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M2 20h20M10 14h4"/></symbol>
+    <symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4m-5 0h10"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img width="36" height="36" src="icon.svg" alt="">Progic</a>
+    <nav aria-label="Main">
+      <a href="#studio">Studio</a>
+      <a href="#downloads">Downloads</a>
+      <a href="https://github.com/juandozuna/Progic" class="out">GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <a class="badge" href="https://github.com/juandozuna/Progic/releases/tag/v0.1.0-alpha.1">
+        <span class="dot"></span>Prerelease <span class="version">v0.1.0-alpha.1</span>
+        <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <h1>From first take <br>to <span>final mix.</span></h1>
+      <p>Progic is a free desktop studio for macOS and Windows. Record audio, write MIDI parts and mix your tracks in one place.</p>
+      <a class="button primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download Progic</a>
+    </div>
+    <section id="studio" class="wrap" aria-label="Inside Progic">
+      <a class="preview" href="studio.png" aria-label="View the full-size Progic studio screenshot">
+        <img src="studio.png" width="1440" height="900" alt="The Progic desktop editor with color-coded regions laid out across tracks on a shared timeline." fetchpriority="high">
+        <span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Full size</span>
+      </a>
+      <div class="features">
+        <section>
+          <svg viewBox="0 0 112 60" class="art audio" aria-hidden="true">
+            <path d="M3 27v6m6-14v22m6-29v36m6-32v28m6-19v10m6-12v14m6-24v34m6-29v24m6-18v12m6-17v22m6-35v48m6-43v38m6-33v28m6-21v14m6-12v10m6-19v28m6-23v18m6-12v6"/>
+          </svg>
+          <h2>Record &amp; arrange</h2>
+          <p>Record a take or import audio. Split and move regions across the timeline, then loop a section to hear your edits.</p>
+        </section>
+        <section>
+          <svg viewBox="0 0 112 60" class="art midi" aria-hidden="true">
+            <path d="M4 44h18m-18-13h18m6-11h11m5 11h12m-12 13h28m-12-35h15m4 11h24M80 31h10m6 0h7"/>
+          </svg>
+          <h2>Write MIDI parts</h2>
+          <p>Build a beat or sketch a bass line with the built-in instruments. Edit pitch, timing and velocity in the piano roll.</p>
+        </section>
+        <section>
+          <svg viewBox="0 0 112 60" class="art mixer" aria-hidden="true">
+            <path d="M10 7v46m28 0V7m28 0v46m28 0V7" stroke-opacity=".38" stroke-width="2"/>
+            <path d="M3 22h14m14 16h14m14-24h14m14 16h14"/>
+          </svg>
+          <h2>Mix &amp; export</h2>
+          <p>Set levels and pan in the mixer. Save your project or bounce it to a stereo WAV with the native Rust audio engine.</p>
+        </section>
+      </div>
+    </section>
+    <section id="downloads" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="release">
+          <h2 id="download-title">Get Progic</h2>
+          <p>Prerelease <span class="version">v0.1.0-alpha.1</span></p>
+          <p>This early build uses Progic’s own project format. It can’t open Logic Pro projects or load third-party plug-ins.</p>
+          <div class="resources">
+            <a href="https://github.com/juandozuna/Progic/releases/tag/v0.1.0-alpha.1" class="out">Release notes<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/juandozuna/Progic/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt">SHA-256 checksums</a>
+          </div>
+        </div>
+        <div class="builds">
+          <section>
+            <svg class="icon" aria-hidden="true"><use href="#mac"/></svg>
+            <div>
+              <h3>macOS 12 or later</h3>
+              <p>Universal · Apple silicon and Intel</p>
+              <p>Ad hoc signed and unnotarized. macOS may block the app from opening.</p>
+            </div>
+            <a class="button" href="https://github.com/juandozuna/Progic/releases/download/v0.1.0-alpha.1/Progic-macOS-universal.zip" aria-label="Download Progic Mac ZIP"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Mac ZIP</a>
+          </section>
+          <section>
+            <svg class="icon" aria-hidden="true"><use href="#pc"/></svg>
+            <div>
+              <h3>Windows 10 or 11</h3>
+              <p>Portable · x64 · Requires WebView2</p>
+              <p>Unsigned executable. Windows may show a security warning when you launch it.</p>
+            </div>
+            <a class="button" href="https://github.com/juandozuna/Progic/releases/download/v0.1.0-alpha.1/Progic-Windows-x64.zip" aria-label="Download Progic Windows ZIP"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Windows ZIP</a>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img width="28" height="28" src="icon.svg" alt="">Progic</a>
+    <a href="https://github.com/juandozuna/Progic/issues" class="out">Report an issue<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  </footer>
+</body>
+</html>
