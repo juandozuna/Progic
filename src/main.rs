@@ -191,7 +191,39 @@ async fn file_action(
     .await
     .map_err(|e| e.to_string())?
 }
+/// Exercise the packaged webview, IPC serialization and offline render together.
+/// A failed page load is caught by the timeout even if JS never starts.
+#[tauri::command]
+async fn studio_ready(app: tauri::AppHandle, project: Project) -> Result<()> {
+    if !std::env::args().any(|s| s == "--check-studio") {
+        return Ok(());
+    }
+    validate(&project)?;
+    let session = Session::new()?;
+    let path = session.dir.path().join("check.wav");
+    session.engine.bounce(project, &path)?;
+    let peak = session
+        .engine
+        .load(&path)?
+        .peaks
+        .into_iter()
+        .fold(0.0f32, f32::max);
+    if peak < 0.001 {
+        return Err("No rendered output".into());
+    }
+    println!("Packaged studio ready, rendered peak {peak}");
+    app.exit(0);
+    Ok(())
+}
+
 fn main() {
+    if std::env::args().any(|s| s == "--check-studio") {
+        std::thread::spawn(|| {
+            std::thread::sleep(std::time::Duration::from_secs(45));
+            eprintln!("Studio did not initialize");
+            std::process::exit(2);
+        });
+    }
     if std::env::args().any(|s| s == "--self-test") {
         session::self_test().expect("Offline studio test failed");
         println!("Progic self-test passed");
@@ -202,7 +234,12 @@ fn main() {
             session: Mutex::new(Session::new().expect("Cannot create session")),
             dirty: AtomicBool::new(false),
         })
-        .invoke_handler(tauri::generate_handler![audio, file_action, dirty])
+        .invoke_handler(tauri::generate_handler![
+            audio,
+            file_action,
+            dirty,
+            studio_ready
+        ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 if window.state::<Studio>().dirty.load(Ordering::Acquire) {

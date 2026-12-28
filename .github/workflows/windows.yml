@@ -25,9 +25,10 @@ jobs:
           Copy-Item target/release/progic.exe Progic.exe
           ./Progic.exe --self-test | Out-Host
           if ($LASTEXITCODE -ne 0) { throw "Self-test failed" }
+          $check = Start-Process -FilePath "$PWD/Progic.exe" -ArgumentList "--check-studio" -PassThru -Wait
+          if ($check.ExitCode -ne 0) { throw "WebView2 integration test failed" }
           Compress-Archive Progic.exe Progic-Windows-x64.zip
       - uses: actions/upload-artifact@v4
-        if: hashFiles('ui/app.js') != ''
         with:
           name: windows-x64
           path: Progic-Windows-x64.zip

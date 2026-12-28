@@ -1,1 +1,71 @@
-<!doctype html><title>Progic</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progic</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="editor.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <img src="icon.svg" width="22" height="22" alt=""><strong>Progic</strong>
+  <nav id="menus"></nav>
+  <div id="project"><span id="dot"></span><input id="title" maxlength="72" aria-label="Project name" title="Rename project"></div>
+  <button data-act="help" title="Shortcuts and help" data-icon="help"></button>
+</header>
+<section class="control">
+  <div class="cluster">
+    <button data-act="inspector" title="Inspector (I)" data-icon="side"></button>
+    <button data-act="mixer" title="Mixer (X)" data-icon="mix"></button>
+    <button data-act="piano" title="Piano roll (P)" data-icon="roll"></button>
+  </div>
+  <div class="cluster transport">
+    <button data-act="back" title="Back one bar" data-icon="back"></button>
+    <button data-act="next" title="Forward one bar" data-icon="next"></button>
+    <button data-act="stop" title="Stop / return" data-icon="stop"></button>
+    <button data-act="play" title="Play or stop (Space)" data-icon="play"></button>
+    <button data-act="record" title="Record audio (R)" data-icon="record"></button>
+    <button data-act="cycle" title="Cycle (C)" data-icon="cycle"></button>
+  </div>
+  <div id="lcd">
+    <div><b id="pos">001 1 1 01</b><small>BAR　BEAT　DIV　TICK</small></div>
+    <label><input type="number" min="20" max="400" step="0.1" id="tempo" aria-label="Tempo in BPM"><small>TEMPO</small></label>
+    <div><b>4/4</b><small>TIME</small></div>
+  </div>
+  <button data-act="click" title="Metronome (K)" data-icon="metro"></button>
+  <div class="output"><div class="pair"><i></i><i></i></div><input id="master" aria-label="Master gain" type="range" min="0" max="1.5" step=".01"></div>
+  <button data-act="bounce" data-icon="share" class="bounce" title="Bounce stereo WAV">Bounce</button>
+</section>
+<div class="toolbar">
+  <button data-act="add" data-icon="plus">Track</button>
+  <button data-act="import" data-icon="import">Import</button>
+  <span class="sep"></span>
+  <button data-act="undo" data-icon="undo" title="Undo"></button>
+  <button data-act="redo" data-icon="redo" title="Redo"></button>
+  <span class="sep"></span>
+  <button data-act="split" data-icon="cut">Split</button>
+  <button data-act="duplicate" data-icon="copy">Duplicate</button>
+  <button data-act="delete" data-icon="trash" title="Delete selection"></button>
+  <div class="grow"></div>
+  <label>Snap <select id="snap"><option value="0">Off</option><option value="4">Bar</option><option value="1">Beat</option><option value=".5">1/8</option><option selected value=".25">1/16</option><option value=".125">1/32</option><option value=".3333333333333333">1/8 Triplet</option></select></label>
+  <span class="sep"></span>
+  <button data-act="out" data-icon="out" title="Zoom out"></button>
+  <button data-act="in" data-icon="in" title="Zoom in"></button>
+  <button data-act="fit" data-icon="fit" title="Fit project (Z)"></button>
+</div>
+<main>
+  <aside></aside>
+  <div class="workspace">
+    <div id="arrange"></div>
+    <div id="grip" title="Drag to resize"></div>
+    <div id="piano" hidden></div>
+    <div id="mixer" hidden></div>
+  </div>
+</main>
+<footer><span id="status" role="status"></span><span class="grow"></span><span id="clock"></span><span>PROGIC　0.1.0 α1</span></footer>
+<dialog id="modal"></dialog>
+<div id="popup" hidden></div>
+</body>
+</html>

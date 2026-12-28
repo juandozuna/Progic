@@ -203,3 +203,35 @@ fn each_instrument_and_percussion_voice_responds() {
         assert!(peak > 0.05);
     }
 }
+
+/// Device integration check. Opt in on a machine with an available audio device.
+/// The master stays silent while individual track meters are exercised.
+#[test]
+#[ignore = "requires an audio output device"]
+fn native_playback_keeps_time_while_muted() {
+    let mut project = fixture();
+    project.master = 0.;
+    project.cycle = true;
+    project.loop_end = 1.;
+    let engine = Engine::new();
+    engine.play(project.clone(), 0.).unwrap();
+    let mut advanced = false;
+    for _ in 0..100 {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        let status = engine.status().unwrap();
+        assert_eq!(status["playing"], true);
+        assert_eq!(status["master"], json!([0., 0.]));
+        if status["levels"][0].as_f64().unwrap() > 0. && status["beat"].as_f64().unwrap() > 0. {
+            advanced = true;
+            break;
+        }
+    }
+    assert!(advanced, "output stream did not advance");
+    project.tracks[0].mute = true;
+    engine.update(project).unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(50));
+    assert_eq!(engine.status().unwrap()["levels"], json!([0.]));
+    engine.stop().unwrap();
+    assert_eq!(engine.status().unwrap()["playing"], false);
+    engine.clear().unwrap();
+}

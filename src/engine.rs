@@ -93,6 +93,12 @@ fn new_id() -> String {
     format!("a{nanos:x}-{}", INDEX.fetch_add(1, Ordering::Relaxed))
 }
 
+impl Default for Engine {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Engine {
     pub fn new() -> Self {
         let player = Arc::new(Mutex::new(Player::default()));
@@ -189,7 +195,7 @@ impl Engine {
         drop(player);
         Ok(
             json!({"beat":beat,"playing":playing,"recording":recording,"levels":levels,"master":master,
-            "input":self.devices.peak(),"error":self.devices.error()}),
+            "pending":lock(&self.pending)?.is_some(),"input":self.devices.peak(),"error":self.devices.error()}),
         )
     }
 

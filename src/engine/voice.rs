@@ -113,6 +113,10 @@ pub(super) fn click(beat: f64, seconds_per_beat: f64) -> f32 {
     if t > 0.04 {
         return 0.;
     }
-    let freq = if beat as u64 % 4 == 0 { 1580. } else { 1050. };
+    let freq = if (beat as u64).is_multiple_of(4) {
+        1580.
+    } else {
+        1050.
+    };
     0.24 * (t * TAU * freq).sin() * (-150. * t).exp()
 }

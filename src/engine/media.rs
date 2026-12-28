@@ -66,7 +66,11 @@ impl Audio {
                 if !ch.iter().all(|s| s.is_finite()) {
                     return Err("Audio contains invalid sample values".into());
                 }
-                result.frames.push([ch[0], ch[channels - 1]]);
+                // Allow floating-point files to carry over-range signals while
+                // keeping extreme values from overflowing the signal chain.
+                result
+                    .frames
+                    .push([ch[0], ch[channels - 1]].map(|v| v.clamp(-64., 64.)));
             }
         }
         if result.frames.is_empty() {

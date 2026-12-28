@@ -36,7 +36,7 @@ impl Capture {
             return;
         }
         const BLOCK: usize = 16384;
-        if self.len % BLOCK == 0 {
+        if self.len.is_multiple_of(BLOCK) {
             self.blocks.push(Vec::with_capacity(BLOCK));
         }
         if let Some(block) = self.blocks.last_mut() {
@@ -309,4 +309,30 @@ where
             None,
         )
         .map_err(|e| format!("Check microphone access: {e}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Capture;
+
+    #[test]
+    fn capture_keeps_stereo_and_order_across_blocks() {
+        let mut take = Capture {
+            rate: 44_100,
+            ..Default::default()
+        };
+        assert!(take.take().is_err());
+        for frame in 0..44100 {
+            let sample = frame as f32 / 44100.;
+            take.push([sample, -sample]);
+        }
+        let audio = take.take().unwrap();
+        assert_eq!(audio.rate, 44100);
+        assert_eq!(audio.frames.len(), 44100);
+        for (frame, sample) in audio.frames.iter().enumerate() {
+            let expected = frame as f32 / 44100.;
+            assert_eq!(*sample, [expected, -expected]);
+        }
+        assert!(take.take().is_err());
+    }
 }

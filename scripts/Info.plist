@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>Progic</string>
+  <key>CFBundleName</key><string>Progic</string>
+  <key>CFBundleDisplayName</key><string>Progic</string>
+  <key>CFBundleIdentifier</key><string>com.juandozuna.progic</string>
+  <key>CFBundleIconFile</key><string>Progic.icns</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>LSMinimumSystemVersion</key><string>12.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Progic records your default audio input when you start a take on an audio track.</string>
+</dict></plist>

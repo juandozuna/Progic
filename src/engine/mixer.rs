@@ -72,7 +72,8 @@ impl Echo {
         self.buffer[self.cursor] = [
             input[0] + out[1] * self.feedback,
             input[1] + out[0] * self.feedback,
-        ];
+        ]
+        .map(|v| if v.abs() < 1e-15 { 0. } else { v }); // Avoid subnormal feedback during silence.
         self.cursor = (self.cursor + 1) % self.buffer.len();
         out
     }
