@@ -27,6 +27,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Self-test failed" }
           Compress-Archive Progic.exe Progic-Windows-x64.zip
       - uses: actions/upload-artifact@v4
+        if: hashFiles('ui/app.js') != ''
         with:
           name: windows-x64
           path: Progic-Windows-x64.zip
