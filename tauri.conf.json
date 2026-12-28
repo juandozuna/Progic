@@ -1,0 +1,10 @@
+{
+  "productName":"Progic","version":"0.1.0-alpha.1","identifier":"com.juandozuna.progic",
+  "build":{"frontendDist":"ui"},
+  "app":{
+    "withGlobalTauri":true,
+    "windows":[{"title":"Progic","width":1440,"height":900,"minWidth":960,"minHeight":625,"resizable":true,"center":true,"theme":"Dark","dragDropEnabled":false}],
+    "security":{"csp":"default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'"}
+  },
+  "bundle":{"icon":["icons/icon.png","icons/icon.icns","icons/icon.ico"],"macOS":{"minimumSystemVersion":"12.0"}}
+}
